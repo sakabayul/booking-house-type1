@@ -2,32 +2,17 @@
 
 import { Suspense } from "react";
 import Image from "next/image";
-import { useQuery } from "@tanstack/react-query";
-import { FloatingSearchBar } from "@/features/booking/components/floating-search-bar";
-import { CategoryTabs } from "@/features/booking/components/category-tabs";
+import { FloatingSearchBar } from "@/features/search-form/floating-search-bar";
+import { CategoryTabs } from "@/features/property-filter";
 import { PromoCarousel } from "@/features/booking/components/promo-carousel";
-import { PropertyCard } from "@/features/listings/components/property-card";
-import { PropertyGridSkeleton } from "@/features/listings/components/property-card-skeleton";
-import { fetchFeaturedProperties } from "@/services/property-service";
+import { useFeaturedProperties } from "@/hooks/usePropertiesQuery";
+import { PropertyGrid } from "@/features/property";
+import { Section } from "@/components/common";
 
-function FeaturedProperties() {
-  const { data: properties, isPending } = useQuery({
-    queryKey: ["featured-properties"],
-    queryFn: fetchFeaturedProperties,
-  });
-
-  if (isPending) return <PropertyGridSkeleton count={3} />;
-
-  return (
-    <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-      {properties?.map((property) => (
-        <PropertyCard key={property.id} property={property} />
-      ))}
-    </div>
-  );
-}
 
 export default function HomePage() {
+  const { data=[], isPending } = useFeaturedProperties();
+  
   return (
     <>
       {/* Hero Section */}
@@ -58,28 +43,23 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Category Tabs */}
-      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+      <Section contentClassName="space-y-6">
+        {/* Category Tabs */}
         <Suspense fallback={<div className="h-10 animate-pulse rounded-full bg-muted" />}>
           <CategoryTabs />
         </Suspense>
-      </section>
 
-      {/* Promo Carousel */}
-      <section className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-8">
+        {/* Promo Carousel */}
         <PromoCarousel />
-      </section>
+      </Section>
 
       {/* Featured Properties */}
-      <section className="mx-auto max-w-7xl space-y-8 px-4 py-16 sm:px-6 lg:px-8">
-        <div>
-          <h2 className="text-2xl font-bold text-foreground">Properti Unggulan</h2>
-          <p className="mt-2 text-sm text-muted-foreground">
-            Pilihan terbaik dengan rating tinggi dan fasilitas lengkap
-          </p>
-        </div>
-        <FeaturedProperties />
-      </section>
+      <Section
+        title="Properti Unggulan"
+        description="Pilihan terbaik dengan rating tinggi dan fasilitas lengkap"
+      >
+        <PropertyGrid data={data} isPending={isPending} />
+      </Section>
     </>
   );
 }

@@ -3,8 +3,8 @@
 import { useQuery } from "@tanstack/react-query";
 import { useSearchParams } from "next/navigation";
 import { fetchProperties } from "@/services/property-service";
-import { PropertyCard } from "@/features/listings/components/property-card";
-import { PropertyGridSkeleton } from "@/features/listings/components/property-card-skeleton";
+import { PropertyCard } from "@/features/property/components/property-card";
+import { PropertyGridSkeleton } from "@/features/property/components/property-card-skeleton";
 import type { AccommodationCategory, CancellationPolicy, PropertyFilters } from "@/types";
 import { SearchX } from "lucide-react";
 

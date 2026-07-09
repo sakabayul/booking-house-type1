@@ -1,0 +1,49 @@
+[
+  {
+    "id": "USR-000001",
+    "role": "guest",
+    "status": "active",
+    "profile": {
+      "firstName": "Akun",
+      "lastName": "Tax",
+      "fullName": "Akun Tax",
+      "avatar": "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/Type1_Denim-Jacket-1_rrw0bz",
+      "gender": "male",
+      "birthday": "2000-08-12",
+      "bio": "Traveler and digital entrepreneur."
+    },
+    "contact": {
+      "email": "akuntax@example.com",
+      "phone": "81234567890",
+      "countryCode": "+62",
+      "address": {
+        "country": "Indonesia",
+        "province": "DKI Jakarta",
+        "city": "Jakarta Selatan",
+        "district": "Kebayoran Baru",
+        "postalCode": "12110",
+        "fullAddress": "Jl. Melati No.12"
+      }
+    },
+    "preferences": {
+      "language": "id",
+      "currency": "IDR",
+      "timezone": "Asia/Jakarta",
+      "darkMode": false,
+      "emailNotification": true,
+      "pushNotification": true
+    },
+    "verification": {
+      "emailVerified": true,
+      "phoneVerified": true,
+      "identityVerified": false
+    },
+    "loyalty": {
+      "point": 3250,
+      "level": "silver"
+    },
+    "createdAt": "2025-03-11T10:20:00Z",
+    "updatedAt": "2026-07-01T15:30:00Z",
+    "lastLoginAt": "2026-07-09T07:00:00Z"
+  }
+]

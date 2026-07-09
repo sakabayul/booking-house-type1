@@ -42,7 +42,7 @@ export function Header() {
 
         <div className="flex items-center gap-3">
           <Button variant="ghost" size="sm" asChild>
-            <Link href="/dashboard">Pesanan Saya</Link>
+            <Link href="/account/orders">Pesanan Saya</Link>
           </Button>
           <Button size="sm" asChild>
             <Link href="/listings">Mulai Booking</Link>

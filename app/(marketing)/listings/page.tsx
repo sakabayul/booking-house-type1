@@ -1,10 +1,10 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import { CategoryTabs } from "@/features/booking/components/category-tabs";
+import { CategoryTabs } from "@/features/property-filter/components/category-tabs";
 import { ListingFilters } from "@/features/listings/components/listing-filters";
 import { ListingGrid } from "@/features/listings/components/listing-grid";
 import { ListingSort } from "@/features/listings/components/listing-sort";
-import { PropertyGridSkeleton } from "@/features/listings/components/property-card-skeleton";
+import { PropertyGridSkeleton } from "@/features/property/components/property-card-skeleton";
 import { Skeleton } from "@/components/ui/skeleton";
 
 export const metadata: Metadata = {

@@ -6,7 +6,7 @@ import { id as localeId } from "date-fns/locale";
 import { MapPin, Calendar, Users, Printer } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { formatCurrency } from "@/lib/utils";
+import { formatCurrency } from "@/utils/utils";
 import type { Booking } from "@/types";
 
 interface VoucherCardProps {

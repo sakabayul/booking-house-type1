@@ -1,8 +1,9 @@
 "use client";
 
 import { useRouter, useSearchParams } from "next/navigation";
-import { cn } from "@/lib/utils";
+import { cn } from "@/utils/utils";
 import type { AccommodationCategory } from "@/types";
+import { Button } from "@/components/ui";
 
 const CATEGORIES: { value: AccommodationCategory; label: string }[] = [
   { value: "all", label: "Semua" },
@@ -30,18 +31,18 @@ export function CategoryTabs() {
   return (
     <div className="flex flex-wrap gap-2">
       {CATEGORIES.map((cat) => (
-        <button
+        <Button
           key={cat.value}
           onClick={() => handleCategoryChange(cat.value)}
           className={cn(
-            "rounded-full px-5 py-2.5 text-sm font-medium transition-all duration-200 active:scale-95",
+            "px-5 py-2.5 text-sm font-medium transition-all duration-200 active:scale-95",
             activeCategory === cat.value
               ? "bg-primary text-primary-foreground shadow-sm"
               : "bg-muted text-muted-foreground hover:bg-secondary hover:shadow-sm",
           )}
         >
           {cat.label}
-        </button>
+        </Button>
       ))}
     </div>
   );

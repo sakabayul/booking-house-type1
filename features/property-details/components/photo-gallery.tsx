@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useState } from "react";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
-import { cn } from "@/lib/utils";
+import { cn } from "@/utils/utils";
 
 interface PhotoGalleryProps {
   images: string[];

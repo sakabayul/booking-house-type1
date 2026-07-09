@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { format } from "date-fns";
 import { id as localeId } from "date-fns/locale";
-import { formatCurrency } from "@/lib/utils";
+import { formatCurrency } from "@/utils/utils";
 import type { Property } from "@/types";
 
 interface OrderSummaryProps {

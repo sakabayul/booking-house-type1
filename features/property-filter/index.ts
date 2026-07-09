@@ -1,0 +1,1 @@
+export { CategoryTabs } from "./components/category-tabs"

@@ -1,4 +1,4 @@
-import { delay } from "@/lib/utils";
+import { delay } from "@/utils/utils";
 import { AMENITIES, PROPERTIES, PROMO_SLIDES, REVIEWS_BY_PROPERTY } from "@/services/mock-data";
 import type {
   Booking,

@@ -2,15 +2,10 @@
 
 import { useRouter } from "next/navigation";
 import { useSearchStore } from "@/stores/search-store";
-import { Button } from "@/components/ui/button";
-import { Label } from "@/components/ui/label";
-import { Input } from "@/components/ui/input";
+import { Button, Label, Input } from "@/components/ui";
 
-interface FloatingSearchBarProps {
-  className?: string;
-}
 
-export function FloatingSearchBar({ className }: FloatingSearchBarProps) {
+export function FloatingSearchBar() {
   const router = useRouter();
   const { location, checkIn, checkOut, guests, setLocation, setCheckIn, setCheckOut, setGuests } =
     useSearchStore();
@@ -26,7 +21,7 @@ export function FloatingSearchBar({ className }: FloatingSearchBarProps) {
 
   return (
     <div
-      className={`mx-auto flex w-full max-w-5xl flex-col items-center gap-4 rounded-2xl border border-border bg-card p-4 text-card-foreground shadow-xl md:flex-row md:rounded-full ${className ?? ""}`}
+      className="mx-auto flex w-full max-w-5xl flex-col items-center gap-4 rounded-md border border-border bg-card p-4 text-card-foreground shadow-xl md:flex-row md:rounded-lg"
     >
       <div className="w-full flex-1 border-b border-border px-4 pb-2 md:border-b-0 md:border-r md:pb-0">
         <Label htmlFor="search-location">Lokasi</Label>
@@ -77,7 +72,7 @@ export function FloatingSearchBar({ className }: FloatingSearchBarProps) {
 
       <Button
         onClick={handleSearch}
-        className="w-full rounded-xl px-8 py-3 md:w-auto md:rounded-full"
+        className="w-full px-8 py-3 md:w-auto"
       >
         Cari Akomodasi
       </Button>
