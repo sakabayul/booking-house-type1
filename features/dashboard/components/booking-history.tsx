@@ -53,12 +53,12 @@ function BookingList({ status }: { status?: BookingStatus }) {
 
 export function BookingHistory() {
   return (
-    <Tabs defaultValue="all">
+    <Tabs defaultValue="all" className="w-full md:w-auto">
       <TabsList>
-        <TabsTrigger value="all">Semua</TabsTrigger>
-        <TabsTrigger value="upcoming">Akan Datang</TabsTrigger>
-        <TabsTrigger value="completed">Selesai</TabsTrigger>
-        <TabsTrigger value="cancelled">Dibatalkan</TabsTrigger>
+        <TabsTrigger value="all" className="text-xs font-semibold p-4">Semua</TabsTrigger>
+        <TabsTrigger value="upcoming" className="text-xs font-semibold p-4">Akan Datang</TabsTrigger>
+        <TabsTrigger value="completed" className="text-xs font-semibold p-4">Selesai</TabsTrigger>
+        <TabsTrigger value="cancelled" className="text-xs font-semibold p-4">Dibatalkan</TabsTrigger>
       </TabsList>
       <TabsContent value="all">
         <BookingList />

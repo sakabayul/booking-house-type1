@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Star } from "lucide-react";
-import { formatCurrency } from "@/utils/utils";
+import { formatCurrency } from "@/utils";
 import type { Property } from "@/types";
 
 interface PropertyCardProps {

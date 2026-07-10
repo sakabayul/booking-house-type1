@@ -7,7 +7,7 @@ import { Star, Users, Bed, Bath } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { formatCurrency } from "@/utils/utils";
+import { formatCurrency } from "@/utils";
 import { useBookingStore } from "@/stores/search-store";
 import type { Property } from "@/types";
 

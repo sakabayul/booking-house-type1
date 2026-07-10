@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter, useSearchParams } from "next/navigation";
-import { cn } from "@/utils/utils";
+import { cn } from "@/utils";
 import type { AccommodationCategory } from "@/types";
 import { Button } from "@/components/ui";
 
