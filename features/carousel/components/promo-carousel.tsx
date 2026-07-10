@@ -48,7 +48,7 @@ export function PromoCarousel() {
   if (isPending) {
     return (
       <div className="w-full px-4 md:px-0">
-        <Skeleton className="aspect-[4/3] w-full rounded-2xl sm:aspect-[16/7] md:aspect-[21/9]" />
+        <Skeleton className="aspect-4/3 w-full rounded-2xl sm:aspect-16/7 md:aspect-21/9" />
       </div>
     );
   }
@@ -72,7 +72,7 @@ export function PromoCarousel() {
           align: "start",
         }}
       >
-        <CarouselContent className="-ml-0">
+        <CarouselContent className="ml-0">
           {slides.map((slide, index) => (
             <CarouselItem key={slide.id || index} className="pl-0 relative w-full">
               {/* 
@@ -80,7 +80,7 @@ export function PromoCarousel() {
                 - Mobile: 4/3 agar teks konten vertikal tidak menutupi gambar/terpotong.
                 - Desktop: Gradual naik ke 16/7 lalu 21/9.
               */}
-              <div className="relative aspect-[4/3] w-full sm:aspect-[16/7] md:aspect-[21/9]">
+              <div className="relative aspect-4/3 w-full sm:aspect-16/7 md:aspect-21/9">
                 
                 {/* Image Optimization */}
                 <Image
@@ -94,7 +94,7 @@ export function PromoCarousel() {
                 />
 
                 {/* Overlay Gradient Terarah menggunakan CSS Variables */}
-                <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-background/40 to-transparent md:bg-gradient-to-r md:from-background/90 md:via-background/50 md:to-transparent" />
+                <div className="absolute inset-0 bg-linear-to-t from-background/90 via-background/40 to-transparent md:bg-linear-to-r md:from-background/90 md:via-background/50 md:to-transparent" />
 
                 {/* Konten Text Box */}
                 <div className="absolute inset-0 flex flex-col justify-end p-6 sm:p-10 md:justify-center md:px-16 lg:px-20">
@@ -146,7 +146,7 @@ export function PromoCarousel() {
               aria-selected={i === current}
               aria-label={`Buka slide ke ${i + 1}`}
               onClick={() => api?.scrollTo(i)}
-              className={`h-2 rounded-full transition-all duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary ${
+              className={`h-2 rounded-full transition-all duration-300 focus-visible:outline-2 focus-visible:outline-primary ${
                 i === current 
                   ? "w-6 bg-primary" 
                   : "w-2 bg-muted-foreground/40 hover:bg-muted-foreground/70"

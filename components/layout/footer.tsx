@@ -66,7 +66,7 @@ export function Footer() {
         </div>
 
         <div className="mt-12 border-t border-border pt-8 text-center text-sm text-muted-foreground">
-          &copy; {new Date().getFullYear()} StayBooker. All rights reserved.
+          &copy; {new Date().getFullYear()} DWS Studio Indonesia. All rights reserved.
         </div>
       </div>
     </footer>

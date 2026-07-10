@@ -106,6 +106,7 @@ export const PROPERTIES: Property[] = [
       "https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=800&q=80",
       "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800&q=80",
       "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=80",
+      "https://images.unsplash.com/photo-1590490360182-c33d57733427?w=800&q=80"
     ],
     amenities: [AMENITIES[0], AMENITIES[1], AMENITIES[2], AMENITIES[4], AMENITIES[6]],
     maxGuests: 6,

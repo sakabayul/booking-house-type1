@@ -8,3 +8,4 @@ export * from './sheet';
 export * from './checkbox';
 export * from './popover';
 export * from './calendar';
+export * from './dialog';
