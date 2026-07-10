@@ -1,55 +1,22 @@
-"use client";
-
-import { use } from "react";
-import { useQuery } from "@tanstack/react-query";
 import Link from "next/link";
 import { ArrowLeft, Star, MapPin } from "lucide-react";
-import { fetchPropertyById, fetchPropertyReviews } from "@/services/property-service";
+import { fetchPropertyBySlug } from "@/services/property-service";
 import { PhotoGallery } from "@/features/property-details/components/photo-gallery";
 import { AmenitiesList } from "@/features/property-details/components/amenities-list";
 import { BookingCard } from "@/features/property-details/components/booking-card";
 import { ReviewsSection } from "@/features/property-details/components/reviews-section";
-import { Skeleton } from "@/components/ui/skeleton";
 import { Badge } from "@/components/ui/badge";
 
 interface PropertyDetailPageProps {
-  params: Promise<{ id: string }>;
+  params: Promise<{ slug: string }>;
 }
 
-function PropertyDetailSkeleton() {
-  return (
-    <div className="mx-auto max-w-7xl space-y-8 px-4 py-12 sm:px-6 lg:px-8">
-      <Skeleton className="h-8 w-48" />
-      <Skeleton className="aspect-21/9 w-full rounded-2xl" />
-      <div className="grid gap-8 lg:grid-cols-3">
-        <div className="space-y-4 lg:col-span-2">
-          <Skeleton className="h-10 w-3/4" />
-          <Skeleton className="h-4 w-1/2" />
-          <Skeleton className="h-32 w-full" />
-        </div>
-        <Skeleton className="h-96 w-full rounded-2xl" />
-      </div>
-    </div>
-  );
-}
+export default async function PropertyDetailPage({ params }: PropertyDetailPageProps) {
+  const { slug } = await params;
+  const property = await fetchPropertyBySlug(slug);
 
-export default function PropertyDetailPage({ params }: PropertyDetailPageProps) {
-  const { id } = use(params);
-
-  const { data: property, isPending, isError } = useQuery({
-    queryKey: ["property", id],
-    queryFn: () => fetchPropertyById(id),
-  });
-
-  const { data: reviews } = useQuery({
-    queryKey: ["property-reviews", id],
-    queryFn: () => fetchPropertyReviews(id),
-    enabled: !!property,
-  });
-
-  if (isPending) return <PropertyDetailSkeleton />;
-
-  if (isError || !property) {
+  
+  if (!property) {
     return (
       <div className="mx-auto max-w-7xl px-4 py-24 text-center sm:px-6 lg:px-8">
         <h1 className="text-2xl font-bold text-foreground">Properti tidak ditemukan</h1>
@@ -107,7 +74,7 @@ export default function PropertyDetailPage({ params }: PropertyDetailPageProps) 
           </section>
 
           <ReviewsSection
-            reviews={reviews ?? []}
+            id={property.id}
             rating={property.rating}
             reviewCount={property.reviewCount}
           />

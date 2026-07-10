@@ -91,6 +91,7 @@ export const PROMO_SLIDES: PromoSlide[] = [
 export const PROPERTIES: Property[] = [
   {
     id: "prop-001",
+    slug: "k-club-ubud-villa-lux",
     name: "K Club Ubud & Villa Luxury",
     category: "villa",
     location: "Ubud, Bali",
@@ -118,6 +119,7 @@ export const PROPERTIES: Property[] = [
   },
   {
     id: "prop-002",
+    slug: "grand-horizon-hotel-jakarta",
     name: "Grand Horizon Hotel Jakarta",
     category: "hotel",
     location: "Sudirman, Jakarta Pusat",
@@ -142,6 +144,7 @@ export const PROPERTIES: Property[] = [
   },
   {
     id: "prop-003",
+    slug: "azure-beach-resort-lombok",
     name: "Azure Beach Resort Lombok",
     category: "resort",
     location: "Senggigi, Lombok",
@@ -167,6 +170,7 @@ export const PROPERTIES: Property[] = [
   },
   {
     id: "prop-004",
+    slug: "cozy-homestay-yogyakarta",
     name: "Cozy Homestay Yogyakarta",
     category: "house",
     location: "Malioboro, Yogyakarta",
@@ -190,6 +194,7 @@ export const PROPERTIES: Property[] = [
   },
   {
     id: "prop-005",
+    slug: "seminyak-sunset-villa",
     name: "Seminyak Sunset Villa",
     category: "villa",
     location: "Seminyak, Bali",
@@ -214,6 +219,7 @@ export const PROPERTIES: Property[] = [
   },
   {
     id: "prop-006",
+    slug: "bandung-mountain-retreat",
     name: "Bandung Mountain Retreat",
     category: "house",
     location: "Dago, Bandung",
@@ -237,6 +243,7 @@ export const PROPERTIES: Property[] = [
   },
   {
     id: "prop-007",
+    slug: "marina-bay-resort-surabaya",
     name: "Marina Bay Resort Surabaya",
     category: "resort",
     location: "Kenjeran, Surabaya",
@@ -260,6 +267,7 @@ export const PROPERTIES: Property[] = [
   },
   {
     id: "prop-008",
+    slug: "the-heritage-hotel-solo",
     name: "The Heritage Hotel Solo",
     category: "hotel",
     location: "Laweyan, Solo",

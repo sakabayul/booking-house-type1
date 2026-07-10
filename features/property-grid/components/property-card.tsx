@@ -13,7 +13,7 @@ export function PropertyCard({ property }: PropertyCardProps) {
     property.category.charAt(0).toUpperCase() + property.category.slice(1);
 
   return (
-    <Link href={`/listings/${property.id}`} className="group block">
+    <Link href={`/listings/${property.slug}`} className="group block">
       <article className="overflow-hidden bg-card text-card-foreground transition-all duration-300">
         <div className="relative aspect-4/3 w-full overflow-hidden rounded-2xl bg-muted">
           <Image

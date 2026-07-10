@@ -4,10 +4,10 @@ import Image from "next/image";
 import { Star } from "lucide-react";
 import { format } from "date-fns";
 import { id as localeId } from "date-fns/locale";
-import type { Review } from "@/types";
+import { usePropertiesReviews } from "@/hooks/usePropertiesQuery";
 
 interface ReviewsSectionProps {
-  reviews: Review[];
+  id: string;
   rating: number;
   reviewCount: number;
 }
@@ -26,7 +26,9 @@ function RatingBar({ stars, count, total }: { stars: number; count: number; tota
   );
 }
 
-export function ReviewsSection({ reviews, rating, reviewCount }: ReviewsSectionProps) {
+export function ReviewsSection({ id, rating, reviewCount }: ReviewsSectionProps) {
+  const { data: reviews = [] } = usePropertiesReviews(id);
+  
   const distribution = [5, 4, 3, 2, 1].map((stars) => ({
     stars,
     count: reviews.filter((r) => Math.round(r.rating) === stars).length,

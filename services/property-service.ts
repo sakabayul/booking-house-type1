@@ -79,6 +79,11 @@ export async function fetchPropertyById(id: string): Promise<Property | null> {
   return PROPERTIES.find((p) => p.id === id) ?? null;
 }
 
+export async function fetchPropertyBySlug(slug: string): Promise<Property | null> {
+  await delay(MOCK_DELAY);
+  return PROPERTIES.find((p) => p.slug === slug) ?? null;
+}
+
 export async function fetchPropertyReviews(propertyId: string): Promise<Review[]> {
   await delay(MOCK_DELAY);
   return REVIEWS_BY_PROPERTY[propertyId] ?? [];
