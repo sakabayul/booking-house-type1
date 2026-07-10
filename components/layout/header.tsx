@@ -41,10 +41,10 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-3">
-          <Button variant="ghost" size="sm" asChild>
+          <Button variant="ghost" size="sm">
             <Link href="/account/orders">Pesanan Saya</Link>
           </Button>
-          <Button size="sm" asChild>
+          <Button size="sm">
             <Link href="/listings">Mulai Booking</Link>
           </Button>
         </div>
