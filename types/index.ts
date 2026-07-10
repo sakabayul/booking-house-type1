@@ -82,14 +82,6 @@ export interface Booking {
   createdAt: string;
 }
 
-export interface PromoSlide {
-  id: string;
-  title: string;
-  subtitle: string;
-  image: string;
-  cta: string;
-}
-
 export interface CheckoutFormData {
   guestName: string;
   guestEmail: string;

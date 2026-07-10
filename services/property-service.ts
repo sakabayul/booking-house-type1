@@ -1,10 +1,9 @@
 import { delay } from "@/utils";
-import { AMENITIES, PROPERTIES, PROMO_SLIDES, REVIEWS_BY_PROPERTY } from "@/services/mock-data";
+import { AMENITIES, PROPERTIES, REVIEWS_BY_PROPERTY } from "@/services/mock-data";
 import type {
   Booking,
   BookingStatus,
   CheckoutFormData,
-  PromoSlide,
   Property,
   PropertyFilters,
   Review,
@@ -87,11 +86,6 @@ export async function fetchPropertyById(id: string): Promise<Property | null> {
 export async function fetchPropertyReviews(propertyId: string): Promise<Review[]> {
   await delay(MOCK_DELAY);
   return REVIEWS_BY_PROPERTY[propertyId] ?? [];
-}
-
-export async function fetchPromoSlides(): Promise<PromoSlide[]> {
-  await delay(400);
-  return PROMO_SLIDES;
 }
 
 export async function fetchAmenities() {

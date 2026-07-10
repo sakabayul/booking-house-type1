@@ -6,13 +6,13 @@ import { AccountSidebar } from '@/features/navigation';
 
 export default function DashboardLayout({ children }: {children: React.ReactNode}) {
   return (
-    <div className="min-h-screen flex flex-col bg-background">
+    <div className="flex flex-col bg-background">
       {/* GLOBAL DASHBOARD HEADER / NAVBAR */}
       <Header />
 
       {/* MAIN CONTENT WRAPPER */}
       <div className="flex-1">
-        <div className="container h-screen mx-auto px-4 sm:px-6 lg:px-0 py-10 max-w-7xl text-foreground">
+        <div className="container min-h-screen mx-auto px-4 sm:px-6 lg:px-0 py-10 max-w-7xl text-foreground">
           <div className="flex flex-col lg:flex-row gap-8 items-start">
             {/* Navigation Aside (Sidebar) */}
             <aside className="w-full lg:w-70 flex-shrink-0 lg:sticky lg:top-24">
