@@ -2,7 +2,6 @@ import { delay } from "@/utils";
 import { PROPERTIES, REVIEWS_BY_PROPERTY } from "@/services/mock-data";
 import type {
   Booking,
-  BookingStatus,
   CheckoutFormData,
   Property,
   PropertyFilters,
@@ -68,6 +67,10 @@ function filterProperties(filters: PropertyFilters): Property[] {
   return results;
 }
 
+export async function fetchProperties(filters: PropertyFilters = {}): Promise<Property[]> {
+  await delay(MOCK_DELAY);
+  return filterProperties(filters);
+}
 
 export async function fetchFeaturedProperties(): Promise<Property[]> {
   await delay(MOCK_DELAY);
@@ -118,42 +121,9 @@ const bookingsStore: Booking[] = [
     paymentMethod: "credit_card",
     bookingCode: "SB-20260115-001",
     createdAt: "2025-12-01T10:00:00Z",
-  },
-  {
-    id: "book-002",
-    propertyId: "prop-002",
-    propertyName: "Grand Horizon Hotel Jakarta",
-    propertyImage: PROPERTIES[1].images[0],
-    location: "Sudirman, Jakarta Pusat",
-    checkIn: "2026-03-10",
-    checkOut: "2026-03-12",
-    guests: 1,
-    nights: 2,
-    pricePerNight: 1850000,
-    serviceFee: 370000,
-    totalPrice: 4070000,
-    status: "upcoming",
-    guestName: "Maya Sari",
-    guestEmail: "maya@email.com",
-    guestPhone: "081234567890",
-    paymentMethod: "va",
-    bookingCode: "SB-20260310-002",
-    createdAt: "2026-02-15T14:30:00Z",
-  },
+  }
 ];
 
-export async function fetchBookings(status?: BookingStatus): Promise<Booking[]> {
-  await delay(MOCK_DELAY);
-  if (status) {
-    return bookingsStore.filter((b) => b.status === status);
-  }
-  return [...bookingsStore];
-}
-
-export async function fetchBookingById(id: string): Promise<Booking | null> {
-  await delay(MOCK_DELAY);
-  return bookingsStore.find((b) => b.id === id) ?? null;
-}
 
 export async function createBooking(
   property: Property,

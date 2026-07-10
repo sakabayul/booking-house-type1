@@ -2,9 +2,9 @@
 
 import { Skeleton } from "@/components/ui";
 import { Suspense } from "react";
-import { ListingGrid } from "@/features/property-grid";
+import PropertyGrid from "@/features/property-grid";
 import { ListingSort } from "@/features/property-sort";
-import { useProperties } from "@/features/property-grid/hooks/usePropertyGrid";
+import { useProperties } from "@/hooks/usePropertiesQuery";
 import type { Metadata } from "next";
 import { useSearchParams } from "next/navigation";
 import { PropertyGridSkeleton } from "@/features/property-grid/components";
@@ -61,7 +61,7 @@ export default function ListingsPageChild() {
             <ListingSort />
           </Suspense>
           <Suspense fallback={<PropertyGridSkeleton count={6} />}>
-            <ListingGrid data={data} isPending={isPending} isError={isError} />
+            <PropertyGrid data={data} isPending={isPending} isError={isError} skeletonCount={6} />
           </Suspense>
         </div>
       </div>

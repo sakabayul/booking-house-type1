@@ -1,17 +1,17 @@
-"use client";
-
 import { PropertyCard, PropertyGridSkeleton } from "./components";
 import { SearchX } from "lucide-react";
 import type { Property } from "@/types";
 
-interface ListingGridProps {
+
+interface PropertyGridProps {
   data: Property[];
   isPending?: boolean;
   isError?: boolean;
+  skeletonCount?: number;
 }
 
-export default function ListingGrid({ data = [], isPending = false, isError = false }: ListingGridProps) {
-  if (isPending) return <PropertyGridSkeleton count={6} />;
+export default function PropertyGrid({ data = [], isPending = false, isError = false, skeletonCount = 3 }: PropertyGridProps) {
+  if (isPending) return <PropertyGridSkeleton count={ skeletonCount } />;
 
   if (isError) {
     return (

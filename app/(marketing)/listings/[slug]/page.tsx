@@ -1,11 +1,9 @@
 import Link from "next/link";
-import { ArrowLeft, Star, MapPin } from "lucide-react";
-import { fetchPropertyBySlug } from "@/services/property-service";
-import { PhotoGallery } from "@/features/property-details/components/photo-gallery";
-import { AmenitiesList } from "@/features/property-details/components/amenities-list";
-import { BookingCard } from "@/features/property-details/components/booking-card";
-import { ReviewsSection } from "@/features/property-details/components/reviews-section";
+
 import { Badge } from "@/components/ui/badge";
+import { fetchPropertyBySlug } from "@/services/property-service";
+import { ArrowLeft, Star, MapPin } from "lucide-react";
+import { AmenitiesList, BookingCard, ReviewsSection, PhotoGallery } from "@/features/property-details";
 
 interface PropertyDetailPageProps {
   params: Promise<{ slug: string }>;

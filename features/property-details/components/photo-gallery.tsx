@@ -9,7 +9,7 @@ import {
 import * as React from "react";
 import Image from "next/image";
 
-import { cn } from "@/lib/utils";
+import { cn } from "@/utils";
 import { ChevronLeft, ChevronRight, Grid3X3, X } from "lucide-react";
 
 

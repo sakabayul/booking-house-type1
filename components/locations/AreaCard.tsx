@@ -4,7 +4,7 @@ import * as React from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { ArrowUpRight } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { cn } from "@/utils";
 import { Card, CardContent } from "@/components/ui/card";
 
 interface AreaCardProps extends React.HTMLAttributes<HTMLDivElement> {

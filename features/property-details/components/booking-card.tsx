@@ -19,7 +19,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { cn } from "@/lib/utils";
+import { cn } from "@/utils";
 import { formatCurrency } from "@/utils";
 import { useBookingStore } from "@/stores/search-store";
 import type { Property } from "@/types";

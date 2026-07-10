@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono, Figtree } from "next/font/google";
 import { Providers } from "@/lib/providers";
 import "./globals.css";
-import { cn } from "@/lib/utils";
+import { cn } from "@/utils";
 
 const figtree = Figtree({subsets:['latin'],variable:'--font-sans'});
 
