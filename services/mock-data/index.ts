@@ -95,6 +95,7 @@ export const PROPERTIES: Property[] = [
     category: "villa",
     location: "Ubud, Bali",
     city: "Bali",
+    area: "Ubud",
     description:
       "Villa mewah dengan pemandangan sawah hijau, kolam infinity, dan layanan butler pribadi. Nikmati ketenangan Ubud dengan kenyamanan kelas dunia.",
     pricePerNight: 3150000,
@@ -120,6 +121,7 @@ export const PROPERTIES: Property[] = [
     category: "hotel",
     location: "Sudirman, Jakarta Pusat",
     city: "Jakarta",
+    area: "Sudirman",
     description:
       "Hotel bisnis premium di jantung Jakarta dengan akses mudah ke pusat finansial. Dilengkapi ruang meeting modern dan restoran internasional.",
     pricePerNight: 1850000,
@@ -143,6 +145,7 @@ export const PROPERTIES: Property[] = [
     category: "resort",
     location: "Senggigi, Lombok",
     city: "Lombok",
+    area: "Senggigi",
     description:
       "Resort tepi pantai dengan pantai privat, water sports, dan spa world-class. Surga tropis untuk liburan impian Anda.",
     pricePerNight: 4200000,
@@ -167,6 +170,7 @@ export const PROPERTIES: Property[] = [
     category: "house",
     location: "Malioboro, Yogyakarta",
     city: "Yogyakarta",
+    area: "Malioboro",
     description:
       "Rumah tradisional Jogja yang hangat dan nyaman, dekat Malioboro. Cocok untuk backpacker dan keluarga kecil.",
     pricePerNight: 450000,
@@ -189,6 +193,7 @@ export const PROPERTIES: Property[] = [
     category: "villa",
     location: "Seminyak, Bali",
     city: "Bali",
+    area: "Seminyak",
     description:
       "Villa modern 4 kamar dengan rooftop bar dan pemandangan sunset. Berjarak 5 menit jalan kaki ke pantai Seminyak.",
     pricePerNight: 5500000,
@@ -212,6 +217,7 @@ export const PROPERTIES: Property[] = [
     category: "house",
     location: "Dago, Bandung",
     city: "Bandung",
+    area: "Dago",
     description:
       "Rumah pegunungan dengan pemandangan lembah hijau, fireplace, dan taman luas. Tempat sempurna untuk staycation.",
     pricePerNight: 980000,
@@ -234,6 +240,7 @@ export const PROPERTIES: Property[] = [
     category: "resort",
     location: "Kenjeran, Surabaya",
     city: "Surabaya",
+    area: "Kenjeran",
     description:
       "Resort keluarga dengan taman hiburan air, kids club, dan restoran seafood segar di tepi laut.",
     pricePerNight: 2100000,
@@ -256,6 +263,7 @@ export const PROPERTIES: Property[] = [
     category: "hotel",
     location: "Laweyan, Solo",
     city: "Solo",
+    area: "Laweyan",
     description:
       "Hotel heritage dengan arsitektur Jawa klasik, dekat Keraton Solo. Pengalaman budaya yang autentik.",
     pricePerNight: 750000,
@@ -273,6 +281,14 @@ export const PROPERTIES: Property[] = [
     featured: false,
   },
 ];
+
+// Gambar representasi default per area (Fallback aman)
+export const AREA_IMAGES: Record<string, string> = {
+  Ubud: "https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?w=800&q=80",
+  Seminyak: "https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=800&q=80",
+  Kuningan: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800&q=80",
+  Default: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=80"
+};
 
 export const REVIEWS_BY_PROPERTY: Record<string, Review[]> = {
   "prop-001": [

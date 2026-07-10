@@ -21,12 +21,27 @@ export interface Review {
   comment: string;
 }
 
+
+
+export interface AreaGroup {
+  name: string;
+  count: number;
+  image: string;
+}
+
+export interface CityGroup {
+  city: string;
+  totalListings: number;
+  areas: AreaGroup[];
+}
+
 export interface Property {
   id: string;
   name: string;
   category: Exclude<AccommodationCategory, "all">;
   location: string;
   city: string;
+  area: string;
   description: string;
   pricePerNight: number;
   rating: number;
@@ -40,6 +55,8 @@ export interface Property {
   promoLabel?: string;
   featured: boolean;
 }
+
+
 
 export interface PropertyFilters {
   category?: AccommodationCategory;

@@ -18,19 +18,19 @@ export function Header() {
 
         <nav className="hidden items-center gap-8 md:flex">
           <Link
-            href="/listings"
+            href="/locations"
             className="text-sm font-medium text-muted-foreground transition-colors duration-200 hover:text-foreground"
           >
             Lokasi
           </Link>
           <Link
-            href="/listings?category=hotel"
+            href="/why-choose-us"
             className="text-sm font-medium text-muted-foreground transition-colors duration-200 hover:text-foreground"
           >
             Kenapa
           </Link>
           <Link
-            href="/listings?category=villa"
+            href="/community"
             className="text-sm font-medium text-muted-foreground transition-colors duration-200 hover:text-foreground"
           >
             Komunitas
