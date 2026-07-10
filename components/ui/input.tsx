@@ -6,6 +6,7 @@ import { cn } from "@/utils/index"
 function Input({ className, type, ...props }: React.ComponentProps<"input">) {
   return (
     <InputPrimitive
+      suppressHydrationWarning // By: Perubahan Bayu
       type={type}
       data-slot="input"
       className={cn(

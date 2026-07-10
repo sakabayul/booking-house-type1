@@ -20,7 +20,7 @@ function PropertyDetailSkeleton() {
   return (
     <div className="mx-auto max-w-7xl space-y-8 px-4 py-12 sm:px-6 lg:px-8">
       <Skeleton className="h-8 w-48" />
-      <Skeleton className="aspect-[21/9] w-full rounded-2xl" />
+      <Skeleton className="aspect-21/9 w-full rounded-2xl" />
       <div className="grid gap-8 lg:grid-cols-3">
         <div className="space-y-4 lg:col-span-2">
           <Skeleton className="h-10 w-3/4" />

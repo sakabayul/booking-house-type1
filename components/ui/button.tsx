@@ -46,6 +46,7 @@ function Button({
 }: ButtonPrimitive.Props & VariantProps<typeof buttonVariants>) {
   return (
     <ButtonPrimitive
+      suppressHydrationWarning // By: Perubahan Bayu
       data-slot="button"
       className={cn(buttonVariants({ variant, size, className }))}
       {...props}

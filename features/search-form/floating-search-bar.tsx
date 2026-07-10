@@ -20,7 +20,6 @@ import {
   SelectContent,
   SelectItem,
   SelectTrigger,
-  SelectValue,
 } from "@/components/ui/select";
 
 export function FloatingSearchBar() {
@@ -156,28 +155,25 @@ export function FloatingSearchBar() {
         </div>
 
         {/* FIELD 4: TAMU / GUESTS (BASE UI COMPLIANT) */}
-        <div className="relative flex flex-1 flex-col px-4 py-2 hover:bg-accent/40 rounded-2xl md:rounded-r-full transition-colors group">
+        <div className="relative flex flex-1 flex-col px-4 py-2 hover:bg-accent/40 rounded-2xl md:rounded-full transition-colors group md:mr-2">
           <Label className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
             <Users className="h-3.5 w-3.5 text-primary" />
             Tamu
           </Label>
           <Select
-            value={guests ? String(guests) : undefined}
-            onValueChange={(value) => setGuests(Number(value))}
+            value={guests ? String(guests) : "all"}
+            onValueChange={(value) => setGuests(value === "all" ? 0 : Number(value))}
           >
-            <SelectTrigger
-              className="mt-0.5 h-7! w-full border-0 bg-transparent p-0 text-sm font-medium text-left shadow-none focus:outline-none focus:ring-0"
+            <SelectTrigger 
+              className="mt-0.5 h-7 w-full border-0 bg-transparent p-0 text-sm font-medium text-left shadow-none focus:outline-none focus:ring-0 text-foreground"
               aria-label="Jumlah tamu"
             >
-              <SelectValue placeholder="Berapa orang?" />
+              <span className="text-foreground">{guests} Tamu</span>
             </SelectTrigger>
+            
             <SelectContent className="rounded-xl">
               {Array.from({ length: 10 }, (_, i) => i + 1).map((num) => (
-                <SelectItem
-                  key={num}
-                  value={String(num)}
-                  className="rounded-lg"
-                >
+                <SelectItem key={num} value={String(num)} className="rounded-lg">
                   {num} Tamu
                 </SelectItem>
               ))}

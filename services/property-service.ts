@@ -1,5 +1,5 @@
 import { delay } from "@/utils";
-import { AMENITIES, PROPERTIES, REVIEWS_BY_PROPERTY } from "@/services/mock-data";
+import { PROPERTIES, REVIEWS_BY_PROPERTY } from "@/services/mock-data";
 import type {
   Booking,
   BookingStatus,
@@ -68,10 +68,6 @@ function filterProperties(filters: PropertyFilters): Property[] {
   return results;
 }
 
-export async function fetchProperties(filters: PropertyFilters = {}): Promise<Property[]> {
-  await delay(MOCK_DELAY);
-  return filterProperties(filters);
-}
 
 export async function fetchFeaturedProperties(): Promise<Property[]> {
   await delay(MOCK_DELAY);
@@ -86,11 +82,6 @@ export async function fetchPropertyById(id: string): Promise<Property | null> {
 export async function fetchPropertyReviews(propertyId: string): Promise<Review[]> {
   await delay(MOCK_DELAY);
   return REVIEWS_BY_PROPERTY[propertyId] ?? [];
-}
-
-export async function fetchAmenities() {
-  await delay(200);
-  return AMENITIES;
 }
 
 export async function searchProperties(params: SearchParams): Promise<Property[]> {

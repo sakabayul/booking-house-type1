@@ -6,7 +6,7 @@ import { FloatingSearchBar } from "@/features/search-form/floating-search-bar";
 import { CategoryTabs } from "@/features/property-filter";
 import { PromoCarousel } from "@/features/carousel/components/promo-carousel";
 import { useFeaturedProperties } from "@/hooks/usePropertiesQuery";
-import { PropertyGrid } from "@/features/property";
+import { PropertyGrid } from "@/features/property-grid";
 import { Section } from "@/components/common";
 
 

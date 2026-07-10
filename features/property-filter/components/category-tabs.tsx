@@ -1,17 +1,11 @@
 "use client";
 
-import { useRouter, useSearchParams } from "next/navigation";
 import { cn } from "@/utils";
-import type { AccommodationCategory } from "@/types";
 import { Button } from "@/components/ui";
+import { CATEGORIES } from "../constants/filter.constant";
+import { useRouter, useSearchParams } from "next/navigation";
+import type { AccommodationCategory } from "@/types";
 
-const CATEGORIES: { value: AccommodationCategory; label: string }[] = [
-  { value: "all", label: "Semua" },
-  { value: "hotel", label: "Hotel" },
-  { value: "villa", label: "Villa" },
-  { value: "house", label: "Rumah" },
-  { value: "resort", label: "Resort" },
-];
 
 export function CategoryTabs() {
   const router = useRouter();
