@@ -38,7 +38,8 @@ export function CheckoutForm({ property }: CheckoutFormProps) {
       }),
     onSuccess: (booking) => {
       clearDraft();
-      router.push(`/dashboard?booking=${booking.id}`);
+      // router.push(`/dashboard?booking=${booking.id}`);
+      router.push(`/`);
     },
   });
 
