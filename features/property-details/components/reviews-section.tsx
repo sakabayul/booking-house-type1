@@ -36,8 +36,8 @@ export function ReviewsSection({ id, rating, reviewCount }: ReviewsSectionProps)
   }));
 
   return (
-    <section className="space-y-8">
-      <h2 className="text-xl font-bold text-foreground">Ulasan Tamu</h2>
+    <section aria-labelledby="reviews-title" className="space-y-8">
+      <h2 id="reviews-title" className="text-xl font-bold text-foreground">Ulasan Tamu</h2>
 
       <div className="grid gap-8 md:grid-cols-3">
         <div className="space-y-4">

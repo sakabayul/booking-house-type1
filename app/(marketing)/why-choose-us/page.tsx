@@ -1,11 +1,13 @@
+import { CtaSection } from "@/components/pages/why-choose-us/CtaSection";
 import { HeroSection } from "@/components/pages/why-choose-us/HeroSection";
 import { StatsSection } from "@/components/pages/why-choose-us/StatsSection";
+import type { Metadata } from "next";
 import { FeaturesSection } from "@/components/pages/why-choose-us/FeaturesSection";
 import { TestimonialsSection } from "@/components/pages/why-choose-us/TestimonialsSection";
-import { CtaSection } from "@/components/pages/why-choose-us/CtaSection";
 
-export const metadata = {
-  title: "Mengapa Memilih Kami - Stay Booker",
+
+export const metadata: Metadata = {
+  title: "Mengapa Memilih Kami",
   description: "Cari tahu keunggulan, jaminan kualitas, dan standar operasional profesional akomodasi terbaik di Stay Booker.",
 };
 

@@ -6,7 +6,7 @@ import { BrandPartners } from "@/components/pages/community/BrandPartners";
 import { SocialConnect } from "@/components/pages/community/SocialConnect";
 
 export const metadata = {
-  title: "Komunitas Stay Booker - Hubungi & Temukan Pengalaman Baru",
+  title: "Hubungi & Temukan Pengalaman Baru",
   description: "Dapatkan akses event, kurasi partner eksklusif, serta ikuti jejaring sosial media ekosistem akomodasi Stay Booker.",
 };
 

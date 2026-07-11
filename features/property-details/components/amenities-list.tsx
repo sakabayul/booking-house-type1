@@ -53,7 +53,7 @@ export function AmenitiesList({ amenities }: AmenitiesListProps) {
     }
 
     return (
-      <div className="h-36 overflow-y-auto grid gap-3 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 animate-fade-in">
+      <div className="h-70 sm:h-36 overflow-y-auto grid gap-3 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 animate-fade-in">
         {items.map((amenity) => {
           const Icon = ICON_MAP[amenity.icon] ?? Sparkles;
           return (

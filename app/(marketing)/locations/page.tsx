@@ -1,8 +1,14 @@
 import { CitySection } from "@/components/pages/locations/CitySection";
 import { LocationHero } from "@/components/pages/locations/LocationHero";
+import type { Metadata } from "next";
+import { PROPERTIES, AREA_IMAGES } from "@/services/mock-data";
 import type { CityGroup, Property } from "@/types";
-import { PROPERTIES } from "@/services/mock-data";
-import { AREA_IMAGES } from "@/services/mock-data";
+
+
+export const metadata: Metadata = {
+  title: "Lokasi",
+  description: "Cari tahu lokasi terbaik dan terdekat untuk akomodasi Anda.",
+};
 
 // Fungsi Utilitas Mengelompokkan Data Properti Berdasarkan City & Area
 function getGroupedLocations(properties: Property[]): CityGroup[] {

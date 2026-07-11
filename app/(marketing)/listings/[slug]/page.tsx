@@ -1,94 +1,135 @@
 import Link from "next/link";
 
-import { Badge } from "@/components/ui/badge";
+import { notFound } from "next/navigation";
+import { ArrowLeft } from "lucide-react";
+import type { Metadata } from "next";
+import { PropertyHeader } from "@/components/pages/listings/listings-detail/PropertyHeader";
 import { fetchPropertyBySlug } from "@/services/property-service";
-import { ArrowLeft, Star, MapPin } from "lucide-react";
-import { AmenitiesList, BookingCard, ReviewsSection, PhotoGallery } from "@/features/property-details";
+import { PropertyDescription } from "@/components/pages/listings/listings-detail/PropertyDescription";
+import { AmenitiesList, ReviewsSection, PhotoGallery, BookingCard } from "@/features/property-details";
+
 
 interface PropertyDetailPageProps {
   params: Promise<{ slug: string }>;
 }
 
-export default async function PropertyDetailPage({ params }: PropertyDetailPageProps) {
+export async function generateMetadata({
+  params,
+}: PropertyDetailPageProps): Promise<Metadata> {
   const { slug } = await params;
   const property = await fetchPropertyBySlug(slug);
 
-  
+  if (!property) return { title: "Properti Tidak Ditemukan" };
+
+  return {
+    title: `${property.name} - Sewa Properti di ${property.location}`,
+    description: property.description.slice(0, 160),
+    openGraph: {
+      title: property.name,
+      description: property.description.slice(0, 160),
+      images: [{ url: property.images[0] }],
+    },
+  };
+}
+
+export default async function PropertyDetailPage({
+  params,
+}: PropertyDetailPageProps) {
+  const { slug } = await params;
+  const property = await fetchPropertyBySlug(slug);
+
   if (!property) {
-    return (
-      <div className="mx-auto max-w-7xl px-4 py-24 text-center sm:px-6 lg:px-8">
-        <h1 className="text-2xl font-bold text-foreground">Properti tidak ditemukan</h1>
-        <Link href="/listings" className="mt-4 inline-block text-sm text-primary hover:underline">
-          Kembali ke katalog
-        </Link>
-      </div>
-    );
+    notFound();
   }
 
   const categoryLabel = property.category.charAt(0).toUpperCase() + property.category.slice(1);
 
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Accommodation",
+    // "@id": `https://domainanda.com/listings/${property.slug}`,
+    // url: `https://domainanda.com/listings/${property.slug}`,
+    name: property.name,
+    description: property.description,
+    image: property.images,
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: property.location,
+    },
+    aggregateRating: {
+      "@type": "AggregateRating",
+      ratingValue: property.rating,
+      reviewCount: property.reviewCount,
+    },
+    offers: {
+      "@type": "Offer",
+      price: property.pricePerNight,
+      priceCurrency: "IDR",
+      availability: "https://schema.org/InStock",
+    },
+  };
+
   return (
-    <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-      <Link
-        href="/listings"
-        className="mb-8 inline-flex items-center gap-2 text-sm font-medium text-muted-foreground transition-colors duration-200 hover:text-foreground"
-      >
-        <ArrowLeft className="h-4 w-4" />
-        Kembali ke katalog
-      </Link>
-      
-      {/* Section Informasi Gambar Header */}
+    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+
+      {/* Navigasi Breadcrumb */}
+      <nav aria-label="Breadcrumb" className="mb-6">
+        <Link
+          href="/listings"
+          className="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-muted-foreground transition-colors duration-200 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-md p-1"
+        >
+          <ArrowLeft className="h-4 w-4" />
+          Kembali ke katalog
+        </Link>
+      </nav>
+
+      {/* Media Gallery Header */}
       <PhotoGallery images={property.images} name={property.name} />
 
+      {/* Layout Grid Layout Utama */}
       <div className="mt-8 grid gap-8 lg:grid-cols-3">
-        <div className="space-y-12 lg:col-span-2">
+        {/* KOLOM KIRI: Detail Utama Properti */}
+        <main className="space-y-10 lg:col-span-2">
+          <section className="border-b border-border/60 pb-8">
+            {/* 1. Sub Komponen Header */}
+            <PropertyHeader
+              name={property.name}
+              location={property.location}
+              categoryLabel={categoryLabel}
+              rating={property.rating}
+              reviewCount={property.reviewCount}
+            />
+            {/* 2. Sub Komponen Deskripsi */}
+            <PropertyDescription description={property.description} />
+          </section>
 
-          {/* Section Informasi Name, Location, Rating, Description */}
-          <div>
-            <div className="flex flex-wrap items-start justify-between gap-4">
-              <div>
-                <h1 className="text-2xl font-bold text-foreground md:text-3xl">{property.name}</h1>
-                <p className="mt-2 flex items-center gap-1 text-sm text-muted-foreground">
-                  <MapPin className="h-4 w-4" />
-                  {property.location}
-                </p>
-              </div>
-              <div className="flex items-center gap-3">
-                <Badge variant="outline">{categoryLabel}</Badge>
-                <div className="flex items-center gap-1 text-sm font-semibold text-accent">
-                  <Star className="h-4 w-4 fill-current" />
-                  {property.rating}
-                  <span className="font-normal text-muted-foreground">
-                    ({property.reviewCount} ulasan)
-                  </span>
-                </div>
-              </div>
-            </div>
-            <p className="mt-6 text-sm leading-relaxed text-muted-foreground">
-              {property.description}
-            </p>
-          </div>
-
-          {/* Section Informasi Amenities List */}
+          {/* Fasilitas */}
           <AmenitiesList amenities={property.amenities} />
 
-          {/* Mobile Tampilan. Aside Informasi Harga, Atur Booking, dan Pesan */}
-          <aside className="block sm:hidden">
+          {/* Tampilan Mobile Booking Card */}
+          <section
+            className="block sm:hidden"
+            aria-label="Formulir Pemesanan Mobile"
+          >
             <BookingCard property={property} />
-          </aside>
+          </section>
 
-          {/* Section Informasi Reviews */}
+          {/* Ulasan */}
           <ReviewsSection
             id={property.id}
             rating={property.rating}
             reviewCount={property.reviewCount}
           />
-        </div>
-        
-        {/* Aside Informasi Harga, Atur Booking, dan Pesan */}
-        <aside className="hidden sm:block">
+        </main>
+
+        {/* KOLOM KANAN: Tampilan Desktop Sidebar (Sticky) */}
+        <div className="hidden sm:block">
           <BookingCard property={property} />
-        </aside>
+        </div>
       </div>
     </div>
   );
