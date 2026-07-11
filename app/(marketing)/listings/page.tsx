@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import { Skeleton } from "@/components/ui";
 import type { Metadata } from "next";
-import ListingsPageChild from "@/components/listings/ListingPageChild";
+import ListingsPageChild from "@/components/pages/listings/ListingPageChild";
 
 
 export const metadata: Metadata = {

@@ -1,5 +1,5 @@
-import { CitySection } from "@/components/locations/CitySection";
-import { LocationHero } from "@/components/locations/LocationHero";
+import { CitySection } from "@/components/pages/locations/CitySection";
+import { LocationHero } from "@/components/pages/locations/LocationHero";
 import type { CityGroup, Property } from "@/types";
 import { PROPERTIES } from "@/services/mock-data";
 import { AREA_IMAGES } from "@/services/mock-data";

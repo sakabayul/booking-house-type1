@@ -1,8 +1,8 @@
-import { HeroSection } from "@/components/why-choose-us/HeroSection";
-import { StatsSection } from "@/components/why-choose-us/StatsSection";
-import { FeaturesSection } from "@/components/why-choose-us/FeaturesSection";
-import { TestimonialsSection } from "@/components/why-choose-us/TestimonialsSection";
-import { CtaSection } from "@/components/why-choose-us/CtaSection";
+import { HeroSection } from "@/components/pages/why-choose-us/HeroSection";
+import { StatsSection } from "@/components/pages/why-choose-us/StatsSection";
+import { FeaturesSection } from "@/components/pages/why-choose-us/FeaturesSection";
+import { TestimonialsSection } from "@/components/pages/why-choose-us/TestimonialsSection";
+import { CtaSection } from "@/components/pages/why-choose-us/CtaSection";
 
 export const metadata = {
   title: "Mengapa Memilih Kami - Stay Booker",

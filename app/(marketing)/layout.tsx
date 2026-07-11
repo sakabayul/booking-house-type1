@@ -1,4 +1,4 @@
-import { Footer, Header } from '@/components/layout';
+import { Footer, Header } from '@/components/layouts';
 
 
 export default function MarketingLayout({ children }: { children: React.ReactNode }) {

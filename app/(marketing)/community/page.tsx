@@ -1,9 +1,9 @@
-import { CommunityHero } from "@/components/community/CommunityHero";
-import { ExperienceSection } from "@/components/community/ExperienceSection";
-import { EventsSection } from "@/components/community/EventsSection";
-import { PerksSection } from "@/components/community/PerksSection";
-import { BrandPartners } from "@/components/community/BrandPartners";
-import { SocialConnect } from "@/components/community/SocialConnect";
+import { CommunityHero } from "@/components/pages/community/CommunityHero";
+import { ExperienceSection } from "@/components/pages/community/ExperienceSection";
+import { EventsSection } from "@/components/pages/community/EventsSection";
+import { PerksSection } from "@/components/pages/community/PerksSection";
+import { BrandPartners } from "@/components/pages/community/BrandPartners";
+import { SocialConnect } from "@/components/pages/community/SocialConnect";
 
 export const metadata = {
   title: "Komunitas Stay Booker - Hubungi & Temukan Pengalaman Baru",
