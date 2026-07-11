@@ -84,7 +84,33 @@ export async function fetchPropertyById(id: string): Promise<Property | null> {
 
 export async function fetchPropertyBySlug(slug: string): Promise<Property | null> {
   await delay(MOCK_DELAY);
-  return PROPERTIES.find((p) => p.slug === slug) ?? null;
+  const property = PROPERTIES.find((p) => p.slug === slug);
+
+  if (!property) {
+    return null;
+  }
+
+  return {
+      id: property.id,
+      slug: property.slug,
+      name: property.name,
+      category: property.category,
+      location: property.location,
+      city: property.city,
+      area: property.area,
+      description: property.description,
+      pricePerNight: property.pricePerNight,
+      rating: property.rating,
+      reviewCount: property.reviewCount,
+      images: property.images,
+      amenities: property.amenities,
+      maxGuests: property.maxGuests,
+      bedrooms: property.bedrooms,
+      bathrooms: property.bathrooms,
+      cancellationPolicy: property.cancellationPolicy,
+      promoLabel: property.promoLabel,
+      featured: property.featured,
+  }
 }
 
 export async function fetchPropertyReviews(propertyId: string): Promise<Review[]> {

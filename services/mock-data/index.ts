@@ -3,14 +3,18 @@ import type { Amenity, Property, Review } from "@/types";
 
 
 export const AMENITIES: Amenity[] = [
-  { id: "wifi", label: "WiFi Gratis", icon: "wifi" },
-  { id: "pool", label: "Kolam Renang", icon: "waves" },
-  { id: "parking", label: "Parkir", icon: "car" },
-  { id: "breakfast", label: "Sarapan", icon: "coffee" },
-  { id: "ac", label: "AC", icon: "snowflake" },
-  { id: "gym", label: "Gym", icon: "dumbbell" },
-  { id: "spa", label: "Spa", icon: "sparkles" },
-  { id: "kitchen", label: "Dapur", icon: "utensils" },
+  { id: "wifi", label: "WiFi Gratis", icon: "wifi", facilities: "shared" },               // 0
+  { id: "pool", label: "Kolam Renang", icon: "waves", facilities: "shared" },             // 1
+  { id: "parking", label: "Parkir", icon: "car", facilities: "shared" },                  // 2
+  { id: "breakfast", label: "Sarapan", icon: "coffee", facilities: "shared" },            // 3
+  { id: "gym", label: "Gym", icon: "dumbbell", facilities: "shared" },                    // 4
+  { id: "spa", label: "Spa", icon: "sparkles", facilities: "shared" },                    // 5
+  { id: "kitchen", label: "Dapur", icon: "utensils", facilities: "shared" },              // 6
+  
+  { id: "ac", label: "AC", icon: "snowflake", facilities: "own" },                        // 7
+  { id: "workbench", label: "Workbench", icon: "workbench", facilities: "own" },          // 8
+  { id: "wardrobe", label: "Wardrobe", icon: "wardrobe", facilities: "own" },             // 9
+  { id: "water_heater", label: "Water Heater", icon: "water_heater", facilities: "own" }, // 10
 ];
 
 export const PROMO_SLIDES: PromoSlide[] = [
@@ -58,7 +62,7 @@ export const PROPERTIES: Property[] = [
       "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=80",
       "https://images.unsplash.com/photo-1590490360182-c33d57733427?w=800&q=80"
     ],
-    amenities: [AMENITIES[0], AMENITIES[1], AMENITIES[2], AMENITIES[4], AMENITIES[6]],
+    amenities: [AMENITIES[0], AMENITIES[1], AMENITIES[2], AMENITIES[3], AMENITIES[4], AMENITIES[5], AMENITIES[6], AMENITIES[7], AMENITIES[8], AMENITIES[9], AMENITIES[10]],
     maxGuests: 6,
     bedrooms: 3,
     bathrooms: 3,
@@ -84,7 +88,7 @@ export const PROPERTIES: Property[] = [
       "https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?w=800&q=80",
       "https://images.unsplash.com/photo-1590490360182-c33d57733427?w=800&q=80",
     ],
-    amenities: [AMENITIES[0], AMENITIES[2], AMENITIES[3], AMENITIES[4], AMENITIES[5]],
+    amenities: [AMENITIES[0], AMENITIES[2], AMENITIES[3], AMENITIES[4], AMENITIES[5], AMENITIES[8], AMENITIES[9], AMENITIES[10]],
     maxGuests: 2,
     bedrooms: 1,
     bathrooms: 1,
@@ -164,7 +168,7 @@ export const PROPERTIES: Property[] = [
     bedrooms: 4,
     bathrooms: 4,
     cancellationPolicy: "moderate",
-    featured: true,
+    featured: false,
   },
   {
     id: "prop-006",

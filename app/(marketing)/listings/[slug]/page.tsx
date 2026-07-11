@@ -36,11 +36,14 @@ export default async function PropertyDetailPage({ params }: PropertyDetailPageP
         <ArrowLeft className="h-4 w-4" />
         Kembali ke katalog
       </Link>
-
+      
+      {/* Section Informasi Gambar Header */}
       <PhotoGallery images={property.images} name={property.name} />
 
       <div className="mt-8 grid gap-8 lg:grid-cols-3">
         <div className="space-y-12 lg:col-span-2">
+
+          {/* Section Informasi Name, Location, Rating, Description */}
           <div>
             <div className="flex flex-wrap items-start justify-between gap-4">
               <div>
@@ -66,21 +69,26 @@ export default async function PropertyDetailPage({ params }: PropertyDetailPageP
             </p>
           </div>
 
-          <section className="space-y-4">
-            <h2 className="text-xl font-bold text-foreground">Fasilitas</h2>
-            <AmenitiesList amenities={property.amenities} />
-          </section>
+          {/* Section Informasi Amenities List */}
+          <AmenitiesList amenities={property.amenities} />
 
+          {/* Mobile Tampilan. Aside Informasi Harga, Atur Booking, dan Pesan */}
+          <aside className="block sm:hidden">
+            <BookingCard property={property} />
+          </aside>
+
+          {/* Section Informasi Reviews */}
           <ReviewsSection
             id={property.id}
             rating={property.rating}
             reviewCount={property.reviewCount}
           />
         </div>
-
-        <div>
+        
+        {/* Aside Informasi Harga, Atur Booking, dan Pesan */}
+        <aside className="hidden sm:block">
           <BookingCard property={property} />
-        </div>
+        </aside>
       </div>
     </div>
   );

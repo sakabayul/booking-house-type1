@@ -6,6 +6,7 @@ import { format } from "date-fns";
 import { id as localeId } from "date-fns/locale";
 import { usePropertiesReviews } from "@/hooks/usePropertiesQuery";
 
+
 interface ReviewsSectionProps {
   id: string;
   rating: number;
